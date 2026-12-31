@@ -1,0 +1,7 @@
+Need a deployment shell script, write it root folder.
+
+Script expects env variables of AWS credentails and region. And also S3_PATH.
+
+If the varaibles are not set, script exits with error.
+
+If the variables are set, copy current folder to S3_PATH
