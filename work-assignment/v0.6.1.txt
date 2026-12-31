@@ -1,0 +1,1 @@
+it is expecting all files in js and css are in root of website, it should get them from current index.html relative location
