@@ -675,3 +675,18 @@ list explicit rather than assumed.
 
 Bumped to `?v=0.5.6` in both HTML files (`index.html` and `result.html`; see #23, bump
 every release).
+
+## 56. Copy the working directory to S3 with the AWS CLI
+
+`deploy.sh` requires `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_PATH`, and a
+region. It checks `AWS_REGION` first and accepts `AWS_DEFAULT_REGION` as a fallback.
+The AWS CLI reads `AWS_SESSION_TOKEN` from the environment when temporary credentials
+need it.
+
+The script uses `aws s3 cp --recursive` to copy the current directory, including
+local edits, under the destination bucket or prefix. It skips the `.git`, `.aws`,
+`.agents`, and `.codex` workspace entries and skips symlinks so the copy stays within
+the source tree. Existing S3 objects at matching keys can be overwritten. The copy
+leaves other destination objects in place and returns the AWS CLI's exit status.
+
+Bumped both pages' asset URLs to `?v=0.6.0` for the release per decision #23.
