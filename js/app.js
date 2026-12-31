@@ -193,13 +193,19 @@
     };
 
     var encoded = window.Common.encodePerson(person);
-    window.location.href = "result.html?d=" + encoded;
+    window.location.href = new URL("result.html?d=" + encoded, document.baseURI).href;
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function init() {
     setupPlaceCombo();
     populateDate();
     populateTime();
     byId("birth-form").addEventListener("submit", onSubmit);
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
