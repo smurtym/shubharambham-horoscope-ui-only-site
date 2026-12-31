@@ -690,16 +690,3 @@ the source tree. Existing S3 objects at matching keys can be overwritten. The co
 leaves other destination objects in place and returns the AWS CLI's exit status.
 
 Bumped both pages' asset URLs to `?v=0.6.0` for the release per decision #23.
-
-## 57. Resolve assets from the directory that serves the home page
-
-A browser treats a URL such as `/horoscope` as a file path when resolving relative
-references, even if the host serves `index.html` there. The home page sets a directory
-base for HTTP(S) URLs without a trailing slash or HTML filename. Standard resolution
-still applies to directory URLs, explicit HTML pages, and local files.
-[MDN URL resolution](https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references)
-
-The home page inserts its stylesheet and scripts after resolving the base. This
-prevents Chromium's speculative loader from requesting assets before the base is set.
-The scripts run in dependency order, and the form uses the document base for its
-result URL. Both pages use `?v=0.6.1` for assets, per decision #23.
